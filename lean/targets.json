@@ -24,6 +24,30 @@
           "value": "精确阈值确定该测量族的三元兼容边界。结合式 (36) 的两两联合可测性判据，可确定任意一对兼容而三组整体不兼容的 3-Specker 区域。"
         }
       },
+      "review": {
+        "boundary_cases": "Both parameter intervals are closed. Both breakpoints use 2/3 and b=±1 forces η=0. Equality at the threshold is part of the biconditional.",
+        "correspondence": {
+          "conclusion": "The target is the full universal equivalence of triplewise joint measurability and purity at or below the displayed threshold, including both directions.",
+          "correspondence": "The six anchored clauses cover settings, effects, parent, threshold, domain and equivalence. Both localized statements and assumptions agree with the same proposition.",
+          "definitions": "Explicit vectors implement the source trigonometric coordinates with k.val+1, Bool implements ±1, scalarPauli gives the Pauli expansion, and familyJointlyMeasurable uses a normalized positive parent.",
+          "hypotheses": "The two closed real intervals −1 ≤ b ≤ 1 and 0 ≤ η ≤ 1, together with |b| ≤ 1−η, appear as five inequalities.",
+          "reviewer": "site-review-4ogZLvdu1AC3qEHbGfxZuJ4_uaTrenqUPoPqksnD-Eg",
+          "scope": "The result concerns Example 1 common-bias trine qubit POVMs. Eq. (36), Examples 2–3 and Bell-inequality questions have separate scope.",
+          "source_statement": "arXiv:2008.10100v3, Supplement §III Example 1, p. 11 Eqs. (35), (37), (38), with domain on p. 10 before Eq. (33a) and parent on p. 2 Definitions 1–2."
+        },
+        "dependencies": "Target imports Mathlib and explicitly defines the objects. The pinned TrureTuring declaration is used by the separate Solution.lean, with elaboration and proof verification pending CI.",
+        "domains": "Parameters are real, effects complex 2-by-2 matrices, settings Fin 3 and outcomes Bool. The specialized parent contains eight matrices.",
+        "evidence": {
+          "audit_sha256": "41055455ab781f4dcdf356f6a494b339fa17643dcafce83da6ce1652bfb7ba73",
+          "owner_pull_request": 1,
+          "proposal_sha256": "eb60759db662c034592999f678979f8d55e94bfe761a9b34bb60e7740ca3a972"
+        },
+        "nonvacuity": "At (0,0) the constant parent I/8 gives every marginal I/2 and all domain hypotheses hold. For every allowed b its threshold is within the physical interval of η.",
+        "preparer": "site-publication-6badddd1020b2547fed519a6b36c0f02f70300a4",
+        "reviewer": "site-review-4ogZLvdu1AC3qEHbGfxZuJ4_uaTrenqUPoPqksnD-Eg",
+        "source_sha256": "c57b96383e89b6f21d8720329f2e1a5fbd6b69cee7d7b778092d32cd4e8f6453",
+        "target_digest": "52430e8e07e858e1a2a8ed7ab7f99a17d82691a38ee754b67c0162dfa221a30c"
+      },
       "source": {
         "authors": [
           "Shiv Akshar Yadavalli",
@@ -36,7 +60,7 @@
         "revision": "6badddd1020b2547fed519a6b36c0f02f70300a4",
         "sha256": "c57b96383e89b6f21d8720329f2e1a5fbd6b69cee7d7b778092d32cd4e8f6453"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "52430e8e07e858e1a2a8ed7ab7f99a17d82691a38ee754b67c0162dfa221a30c"
     }
   }
