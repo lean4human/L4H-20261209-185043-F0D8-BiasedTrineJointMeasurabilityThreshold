@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-185043-F0D8-BiasedTrineJointMeasurabilityThreshold",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "On $\\mathbb C^2$, let the three binary measurements have effects $E_k(x)$ for $k\\in\\{1,2,3\\}$ and $x\\in\\{-1,+1\\}$.\n$$\nE_k(x)=\\frac12\\bigl((1+xb)I+\\eta x\\,\\mathbf n_k\\cdot\\boldsymbol{\\sigma}\\bigr),\n\\qquad\n\\mathbf n_k=\\cos\\!\\left(\\frac{2k\\pi}{3}\\right)\\mathbf e_x+\n            \\sin\\!\\left(\\frac{2k\\pi}{3}\\right)\\mathbf e_z .\n$$\nHere $I$ is the identity, $\\mathbf e_x,\\mathbf e_z$ are Cartesian unit vectors, and $\\boldsymbol{\\sigma}=(\\sigma_x,\\sigma_y,\\sigma_z)$ is the triple of Pauli matrices.\nJoint measurability of the three measurements means there exist positive semidefinite matrices $G_s\\in M_2(\\mathbb C)$ indexed by $S=\\{-1,+1\\}^3$ with\n$$\n\\sum_{s\\in S}G_s=I,\\qquad \\sum_{s\\in S:\\,s_k=x}G_s=E_k(x)\n\\quad(k\\in\\{1,2,3\\},\\ x\\in\\{-1,+1\\}).\n$$\nDefine the proposed threshold by\n$$\nT(b)=\n\\begin{cases}\n1+b, & -1\\le b<-\\tfrac13,\\\\\n\\tfrac23, & -\\tfrac13\\le b\\le\\tfrac13,\\\\\n1-b, & \\tfrac13<b\\le 1 .\n\\end{cases}\n$$\nFor every $b,\\eta\\in\\mathbb R$ with $-1\\le b\\le1$, $0\\le\\eta\\le1$ and $|b|\\le1-\\eta$, are the three measurements jointly measurable if and only if $\\eta\\le T(b)$?",
+          "title": "Exact triplewise joint-measurability threshold for common-bias trine qubit measurements",
+          "value": "The exact threshold gives the triplewise boundary for this family. Together with the separate pairwise criterion in Eq. (36), it determines the 3-Specker region, where every pair is compatible and the full triple is incompatible."
+        },
+        "zh": {
+          "statement": "在 $\\mathbb C^2$ 上定义三组二结果测量。对 $k\\in\\{1,2,3\\}$ 和 $x\\in\\{-1,+1\\}$，其效应为\n$$\nE_k(x)=\\frac12\\bigl((1+xb)I+\\eta x\\,\\mathbf n_k\\cdot\\boldsymbol{\\sigma}\\bigr),\n\\qquad\n\\mathbf n_k=\\cos\\!\\left(\\frac{2k\\pi}{3}\\right)\\mathbf e_x+\n            \\sin\\!\\left(\\frac{2k\\pi}{3}\\right)\\mathbf e_z .\n$$\n其中 $I$ 是恒等矩阵，$\\mathbf e_x,\\mathbf e_z$ 是坐标单位向量，$\\boldsymbol{\\sigma}=(\\sigma_x,\\sigma_y,\\sigma_z)$ 是三个 Pauli 矩阵。\n这三组测量联合可测，是指存在以 $S=\\{-1,+1\\}^3$ 为指标的半正定矩阵 $G_s\\in M_2(\\mathbb C)$ 满足\n$$\n\\sum_{s\\in S}G_s=I,\\qquad \\sum_{s\\in S:\\,s_k=x}G_s=E_k(x)\n\\quad(k\\in\\{1,2,3\\},\\ x\\in\\{-1,+1\\}).\n$$\n令\n$$\nT(b)=\n\\begin{cases}\n1+b, & -1\\le b<-\\tfrac13,\\\\\n\\tfrac23, & -\\tfrac13\\le b\\le\\tfrac13,\\\\\n1-b, & \\tfrac13<b\\le 1 .\n\\end{cases}\n$$\n是否对所有满足 $-1\\le b\\le 1$、$0\\le\\eta\\le1$ 和 $|b|\\le1-\\eta$ 的实数 $b,\\eta$，这三组测量联合可测当且仅当 $\\eta\\le T(b)$？",
+          "title": "共同偏置三方向量子比特测量的三元联合可测性精确阈值",
+          "value": "精确阈值确定该测量族的三元兼容边界。结合式 (36) 的两两联合可测性判据，可确定任意一对兼容而三组整体不兼容的 3-Specker 区域。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shiv Akshar Yadavalli",
+          "Nikola Andrejic",
+          "Ravi Kunjwal"
+        ],
+        "locator": "arXiv:2008.10100v3, Supplemental Material §III, Example 1, p. 11, Eqs. (35), (37) and (38). The domain is in the paragraph preceding Eq. (33a), p. 10. See Definitions 1 and 2, p. 2, for the parent POVM.",
+        "path": "README.md",
+        "prior_credit": "Yadavalli, Andrejic and Kunjwal obtained the numerical boundary and conjectured Eq. (38). TrureTuring addresses the full conjecture with its pinned Lean declaration BiasedTrineJointMeasurabilityThreshold.result.",
+        "revision": "6badddd1020b2547fed519a6b36c0f02f70300a4",
+        "sha256": "c57b96383e89b6f21d8720329f2e1a5fbd6b69cee7d7b778092d32cd4e8f6453"
+      },
+      "state": "preparing",
+      "target_digest": "52430e8e07e858e1a2a8ed7ab7f99a17d82691a38ee754b67c0162dfa221a30c"
+    }
+  }
 }
