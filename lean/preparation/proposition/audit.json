@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Setting k=3 has angle 2π and direction (1,0,0); the first two have opposite z components.",
+      "clause": "settings-and-signs",
+      "conclusion": "The three directions and both binary outcomes are retained at every measurement setting.",
+      "definitions": "The three real vectors (-1/2,0,√3/2), (-1/2,0,-√3/2), (1,0,0) give the paper trigonometric coordinates. true means +1 and false means −1.",
+      "dependencies": "Mathlib supplies real EuclideanSpace, WithLp.toLp, Real.sqrt and the finite index types.",
+      "hypotheses": "The setting and outcome types are fixed independently of the scalar hypotheses and shared real parameters.",
+      "nonvacuity": "Fin 3 and Bool are inhabited, with three settings and two outcomes at each setting.",
+      "quantifiers": "Every setting is represented by Fin 3 and both outcomes by Bool, with source index k.val + 1.",
+      "scope_and_credit": "The source geometry is fixed in v3 p. 10 Eqs. (32),(33c), and p. 11 Eq. (35), by Yadavalli, Andrejic and Kunjwal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At η=0 the effects are scalar multiples of identity. At b=±1 admissibility forces η=0, yielding deterministic effects.",
+      "clause": "common-bias-effects",
+      "conclusion": "The matrix is precisely E_k(x) on the qubit with shared bias b and purity η, in the ordinary x,y,z Pauli order.",
+      "definitions": "scalarPauli implements tI plus the Pauli expansion, with diagonal ±a₂ and off-diagonal a₀ ∓ i a₁. effect multiplies the resulting matrix by one half.",
+      "dependencies": "The representation uses Mathlib complex matrices, real vectors, complex scalar action and identity.",
+      "hypotheses": "The source physical condition |b| ≤ 1−η and closed parameter bounds hold in the final proposition.",
+      "nonvacuity": "For b=η=0 every outcome effect is I/2, a valid binary POVM at every setting.",
+      "quantifiers": "For every real b and η and each k and x the same formula applies, with outcome sign in both the scalar and vector terms.",
+      "scope_and_credit": "The authors define this first common-bias family in v3 p. 10 Eqs. (33a),(33c) and p. 11 Eq. (35).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero parent entries and deterministic effects are permitted by PosSemidef. Both outcome marginals are retained at every setting.",
+      "clause": "parent-povm",
+      "conclusion": "The sum filtered by s k = x is the coarse-graining of Definition 2. Existence of the normalized positive parent is exactly triple compatibility.",
+      "definitions": "The dependent product ((x : X) → Ω x) specializes to Fin 3 → Bool, giving eight complex 2-by-2 matrices.",
+      "dependencies": "Mathlib Matrix.PosSemidef, matrix identity, Fintype sums and classical decidability express the finite parent.",
+      "hypotheses": "Every G s must be positive semidefinite and its total must equal identity, with all six marginal equalities required simultaneously.",
+      "nonvacuity": "For b=η=0 the constant parent I/8 has sum I and each marginal I/2, satisfying positivity and the constraints.",
+      "quantifiers": "One existential G is chosen for all settings and outcomes. Positivity holds over every string, with every marginal equation universally quantified.",
+      "scope_and_credit": "Definitions 1 and 2 on v3 p. 2 supply the normalization and product-outcome marginals used in Example 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both b=−1/3 and b=1/3 give the central value 2/3, and b=±1 gives zero. Outer inequalities are strict at the breakpoints.",
+      "clause": "piecewise-threshold",
+      "conclusion": "Each explicit numerical branch of Eq. (38) is represented by the frozen threshold in the comparison to η.",
+      "definitions": "The nested if first tests b < −1/3, then b ≤ 1/3, with values 1+b, 2/3 and 1−b respectively.",
+      "dependencies": "Mathlib real order and exact arithmetic define the threshold without reference to compatibility.",
+      "hypotheses": "The outer theorem restricts b to [−1,1], exactly the interval in the source formula.",
+      "nonvacuity": "For every allowed b the threshold lies in [0,1] and satisfies |b| ≤ 1−T(b), so the boundary itself is in the domain.",
+      "quantifiers": "For each real b the threshold is a specified real number, used over the closed interval of source biases.",
+      "scope_and_credit": "The authors explicitly conjecture the exact form of η₁⁽³⁾(b) after numerical SDP evaluation in v3 p. 11 Eq. (38).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain includes η=0 for all biases, η=1 only at b=0, and b=±1 only at η=0.",
+      "clause": "admissible-domain",
+      "conclusion": "The target holds for the complete physical region specified before Eq. (33a).",
+      "definitions": "Each of two closed intervals expands to two inequalities; absolute value of the bias supplies the coupled inequality.",
+      "dependencies": "Real order and absolute value are supplied by Mathlib and each inequality appears explicitly in the target.",
+      "hypotheses": "Bias lies in [−1,1], purity in [0,1], and |b| ≤ 1−η. Equality is permitted at each boundary.",
+      "nonvacuity": "The pairs (0,0) and (0,2/3) satisfy all five assumptions, so the domain is nonempty.",
+      "quantifiers": "Lean universally quantifies both real parameters, assuming five inequalities before asserting the equivalence.",
+      "scope_and_credit": "The source domain is specified in v3 p. 10 immediately before Eq. (33a), shared by its first two families.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equivalence retains η=T(b), η=0, b=±1/3 and b=±1 within the physical domain, including the attainable boundary.",
+      "clause": "full-equivalence",
+      "conclusion": "The forward implication gives threshold necessity and the reverse implication gives a joint parent at or below the bound.",
+      "definitions": "The left side is the normalized positive parent for the common-bias effects and the right side compares purity with the explicit piecewise threshold.",
+      "dependencies": "Target imports Mathlib and defines effects, parent and threshold explicitly. The pinned upstream result has the matching quantified type.",
+      "hypotheses": "All five scalar assumptions constrain both directions and no separate pairwise-compatibility assumption is added.",
+      "nonvacuity": "The admissible (0,0) is compatible, while (0,1) has purity above the conjectured threshold. Both sides have substantive content.",
+      "quantifiers": "For every admissible real pair, the biconditional requires both implications. The existential parent belongs to the compatibility assertion.",
+      "scope_and_credit": "Eq. (37) gives the threshold equivalence and Eq. (38) conjectures the exact boundary. Eq. (36) and the Bell questions have separate scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "eb60759db662c034592999f678979f8d55e94bfe761a9b34bb60e7740ca3a972",
+  "repository": "lean4human/L4H-20261209-185043-F0D8-BiasedTrineJointMeasurabilityThreshold",
+  "reviewer_operation": "site-review-4ogZLvdu1AC3qEHbGfxZuJ4_uaTrenqUPoPqksnD-Eg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The v3 paper specifies the common-bias effects and parameter domain in Eqs. (33a),(33c) and the preceding paragraph, repeats the family in Eq. (35), states the triplewise threshold equivalence in Eq. (37), and conjectures the exact threshold in Eq. (38). Definitions 1–2 on p. 2 supply the normalized positive product-outcome parent and every marginal. The frozen manuscript and Lean fragments cover all these obligations, both directions and every closed endpoint. The pairwise and Bell questions are independently stated.",
+  "source_digest": "c57b96383e89b6f21d8720329f2e1a5fbd6b69cee7d7b778092d32cd4e8f6453",
+  "target_id": "proposition"
+}
